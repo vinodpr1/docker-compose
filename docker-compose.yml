@@ -1,0 +1,24 @@
+services:
+   postgress:
+      image: postgres
+      ports:
+        - 5432:5432
+      environment:
+        - POSTGRES_PASSWORD=mysecretpassword
+      container_name: postgres
+      volumes:
+        - pgdata:/var/lib/postgresql/data
+   backend_app:
+      build:
+        network: host
+        context: ./
+        dockerfile: Dockerfile
+      environment:
+        - DATABASE_URL=postgresql://postgres:mysecretpassword@postgres:5432/postgres
+      ports:
+        - 3000:3000
+      depends_on:
+        - postgress
+volumes:
+  pgdata:
+  
